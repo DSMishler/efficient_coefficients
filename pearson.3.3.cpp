@@ -612,6 +612,8 @@ void readInputFile(char* FILENAME)
 
   cerr << rows << " rows\n";
   cerr << numMissing << " rows contain missing values\n";
+  cout << "size_k: " << columnLabels.size()-1 << endl;
+  cout << "size_n: " << rows << endl;
 
   if (unequalWarning)
     cerr << "NOTE: not all rows contain the same number of values\n";
@@ -1165,7 +1167,7 @@ int main(int argc, char** argv)
   TIME_ALL = TIME_INPUT+TIME_PRECOMPUTE+TIME_COMPUTE_AND_OUTPUT;
 
   cout << "time_input: " << TIME_INPUT << " sec.\n";
-  cout << "precompute: " << TIME_PRECOMPUTE << " sec.\n";
-  cout << "compute and output: " << TIME_COMPUTE_AND_OUTPUT << " sec.\n";
+  cout << "time_precompute: " << TIME_PRECOMPUTE << " sec.\n";
+  cout << "time_compute_and_output: " << TIME_COMPUTE_AND_OUTPUT << " sec.\n";
   cout << "time_total: " << TIME_ALL << " sec.\n";
 }

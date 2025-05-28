@@ -1,0 +1,3 @@
+[submodule "dplasma"]
+	path = dplasma
+	url = https://github.com/ICLDisco/dplasma

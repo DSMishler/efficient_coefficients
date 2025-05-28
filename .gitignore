@@ -3,9 +3,11 @@
 
 # synthetic data
 synthetic_data/
+build_dplasma/
 
 # other data
 *.csv
 
 # compiled C pearson code
 pearson3
+parallel_pearson3

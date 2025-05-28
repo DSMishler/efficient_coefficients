@@ -27,4 +27,4 @@ datafile = f"/lustre/isaac/proj/UTK0348/mishler/efficient_coefficients/synthetic
 if code == "cpp":
     os.system(f"/lustre/isaac/proj/UTK0348/mishler/efficient_coefficients/pearson3 {datafile} -m")
 elif code == "pandas":
-    os.system(f"python /lustre/isaac/proj/UTK0348/mishler/efficient_coefficients/pearson_pandas.py {datafile}")
+    os.system(f"python /lustre/isaac/proj/UTK0348/mishler/efficient_coefficients/pearson_pandas.py {datafile} -m")
