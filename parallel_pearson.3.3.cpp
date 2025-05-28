@@ -1001,7 +1001,7 @@ vector <vector <double>> GetCorrelationMatrix()
       else
         r = 1.0;
 
-      r = (int((r + .0005) * 1000.0)) / 1000.0;   //round to 3 decimal places
+      r = (int((r + .0005 - 0.001*(r<0)) * 1000.0)) / 1000.0;   //round to 3 decimal places
 
       ans[i][j] = r;
     }
@@ -1160,7 +1160,7 @@ int main(int argc, char** argv)
     int sz = CORRVECTORS.size();
     for (i=0; i < sz; i++)
     {
-      ofile << "\t" << CORRVECTORS[i].label;
+      ofile << "," << CORRVECTORS[i].label;
     }
     ofile << endl;
     for (i=0; i < sz; i++)
@@ -1168,7 +1168,7 @@ int main(int argc, char** argv)
       ofile << CORRVECTORS[i].label;
       for (j=0; j < sz; j++)
       {
-         ofile << "\t" << ans[i][j];
+         ofile << "," << ans[i][j];
       }
       ofile << endl;
     }
