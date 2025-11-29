@@ -566,7 +566,7 @@ void readInputFile(char* FILENAME)
 
   chompBack(str);
   split(columnLabels, str.c_str(), ',');        //find the number of columns
-  cerr << columnLabels.size() << " columns, ";
+  // cerr << columnLabels.size() << " columns, ";
 
   int rows=0;
   while (getline(f, str))                        //read in each row
@@ -610,8 +610,8 @@ void readInputFile(char* FILENAME)
 
   f.close();
 
-  cerr << rows << " rows\n";
-  cerr << numMissing << " rows contain missing values\n";
+  // cerr << rows << " rows\n";
+  // cerr << numMissing << " rows contain missing values\n";
   cout << "size_k: " << columnLabels.size()-1 << endl;
   cout << "size_n: " << rows << endl;
 
@@ -953,7 +953,7 @@ double correlation(CorrVector& X, const CorrVector& Y)
 void OutputHistogram()
 {
   int i, j;
-  cerr << "outputting histogram\n";
+  // cerr << "outputting histogram\n";
 
   unsigned long long* counts = (unsigned long long*)calloc(201, sizeof(unsigned long long));   //64 bit counter
 
@@ -990,7 +990,7 @@ vector <vector <double>> GetCorrelationMatrix()
   vector <vector <double>> ans(sz, vector<double>(sz, 0));
   int i, j;
   double r;
-  cerr << "getting correlation matrix\n";
+  // cerr << "getting correlation matrix\n";
 
   for (i=0; i < sz; i++)
   {
@@ -1006,7 +1006,7 @@ vector <vector <double>> GetCorrelationMatrix()
       ans[i][j] = r;
     }
   }
-  cerr << "done getting correlation matrix\n";
+  // cerr << "done getting correlation matrix\n";
   return ans;
 }
 
@@ -1130,7 +1130,7 @@ int main(int argc, char** argv)
   double TIME_OUTPUT;
   double TIME_ALL;
 
-  cerr << VERSION << endl;;
+  // cerr << VERSION << endl;;
 
   elapsed();
 
