@@ -4,6 +4,7 @@
 # synthetic data
 synthetic_data/
 build_dplasma/
+text_data/
 
 # other data
 *.csv

@@ -19,10 +19,18 @@ if sys.argv[1][-4:] != ".csv":
     exit(0)
 
 f = open(sys.argv[1], "r")
-ftext = f.read()
-lines = ftext.split('\n')
-K = len(lines[0].split(',')) - 1
-N = len(lines) - 2
+first_line = f.readline()
+assert first_line != "", "Error, blank input file"
+ndatalines = 0
+while True:
+    fline = f.readline()
+    if fline == "":
+        break
+    else:
+        ndatalines += 1
+f.close()
+K = len(first_line.split(',')) - 1
+N = ndatalines
 
 tilesize = 200
 
@@ -39,27 +47,37 @@ ktiles = (K+tilesize-1)//tilesize
 
 # print(f"N={N} K={K} ntiles={ntiles} ktiles={ktiles}")
 
-# tf_text: tile file text
-tf_text = [["" for i in range(ktiles)] for j in range(ntiles)]
+# sf: source file
+sf = open(sys.argv[1], "r")
+sf.readline() # first line is out
 
-# now sort out the original text into tf text
-datalines = lines[1:]
 
-for i in range(N):
-    which_row_tile = i//tilesize
-    data = datalines[i].split(',')[1:]
-    for j in range(ktiles):
-        tf_text[which_row_tile][j] += ",".join(data[j*tilesize:(j+1)*tilesize])
-        tf_text[which_row_tile][j] += '\n'
+for t in range(ntiles):
+    # go one set of tiles at a time to not overload memory
 
-for i in range(ntiles):
+    # tf_text: tile file text
+    tf_text = ["" for i in range(ktiles)]
+
+    datalines = []
+    for r in range(t*tilesize, min((t+1)*tilesize, N)):
+        datalines.append(sf.readline())
+
+    for i in range(len(datalines)):
+        data = datalines[i].split(',')[1:]
+        for j in range(ktiles):
+            tf_text[j] += ",".join(data[j*tilesize:(j+1)*tilesize])
+            tf_text[j] += '\n'
+    
     for j in range(ktiles):
         original_fname = sys.argv[1]
         # new_fname = "split_"+original_fname[:-4]+f"_{i}_{j}.csv"
-        new_fname = "split_input_data/split_sample"+f"_{i}_{j}.csv"
-        f = open(new_fname, "w")
-        f.write(tf_text[i][j])
-        f.close()
+        new_fname = "split_input_data/split_sample"+f"_{t}_{j}.csv"
+        # df: dest file
+        df = open(new_fname, "w")
+        df.write(tf_text[j])
+        df.close()
+
+sf.close()
 
 time_end = time.perf_counter()
 
