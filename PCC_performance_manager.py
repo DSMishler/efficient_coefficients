@@ -4,6 +4,10 @@
 # meant to extend the reach of the python data collector into this directory
 # Just requires handling of -N and -code
 
+w_python = "python" # in case a version needs specified (e.g. python3.11)
+
+work_path = f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients"
+pdc_path = f"/lustre/isaac24/proj/UTK0348/mishler/python-data-collector"
 
 import sys
 import os
@@ -26,14 +30,35 @@ for i in range(len(sys.argv)):
         data = sys.argv[i+1]
     # Possible TODO: new data here
 
+# fmn = open(f"{work_path}/mzz_max_N.txt")
+# MAX_N = int(fmn.read())
+# fmn.close()
+# fmk = open(f"{work_path}/mzz_max_K.txt")
+# MAX_K = int(fmk.read())
+# fmk.close()
+
 assert N is not None, "PCC manager requires N to be set (ex. -N 1000)"
 assert k is not None, "PCC manager requires k to be set (ex. -N 100)"
 assert code is not None, "PCC manager requires code to be set (ex. -code cpp)"
 assert data is not None, "PCC manager requires data to be set (ex. -data synthetic)"
+assert MAX_N is not None, "PCC manager could not find MAX_N file (should have been set by overarching proc spawner)"
+assert MAX_K is not None, "PCC manager could not find MAX_K file (should have been set by overarching proc spawner)"
 
 
-work_path = f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients"
 
+typefilename = f"{pdc_path}/split_input_data/datatype.txt"
+
+if not os.path.exists(f"{pdc_path}/split_input_data/"):
+    os.mkdir(f"{pdc_path}/split_input_data/")
+    typefile = open(typefilename, "w")
+    typefile.write("mismatch"+data)
+    typefile.close()
+if not os.path.exists(f"{pdc_path}/split_timing_data/"):
+    os.mkdir(f"{pdc_path}/split_timing_data/")
+if not os.path.exists(f"{pdc_path}/split_output_data/"):
+    os.mkdir(f"{pdc_path}/split_output_data/")
+if not os.path.exists(f"{work_path}/synthetic_data/"):
+    os.mkdir(f"{work_path}/synthetic_data/")
 
 if code in ["dplasma", "polars"]:
     dim_filename = "/lustre/isaac24/proj/UTK0348/mishler/python-data-collector/mzz_datadims.txt"
@@ -79,7 +104,7 @@ else:
             # print(f"this datafile should exist! stopping on N={N},k={k}")
             # exit(0)
             print(f"datafile {datafile} does not exist. Making it")
-            make_datafile_cmd = f"python {work_path}/generate_synthetic.py {N} {k} {work_path}/synthetic_data/sample.csv"
+            make_datafile_cmd = f"{w_python} {work_path}/generate_synthetic.py {N} {k} {work_path}/synthetic_data/sample.csv"
             os.system(make_datafile_cmd)
             print(f"written file {datafile}")
     elif data == "prostate":
@@ -92,7 +117,7 @@ else:
         datafile = f"{work_path}/data/prostate_{N}_{k}.csv"
         if not os.path.exists(datafile):
             print(f"datafile {datafile} does not exist. Making it")
-            make_datafile_cmd = f"python {work_path}/slice_csv.py {datafile_main} {N} {k} {work_path}/data/prostate.csv"
+            make_datafile_cmd = f"{w_python} {work_path}/slice_csv.py {datafile_main} {N} {k} {work_path}/data/prostate.csv"
             os.system(make_datafile_cmd)
             print(f"written file {datafile}")
         pass
@@ -101,7 +126,7 @@ else:
         datafile = f"{work_path}/data/text_{N}_{k}.csv"
         if not os.path.exists(datafile):
             print(f"datafile {datafile} does not exist. Making it")
-            make_datafile_cmd = f"python {work_path}/slice_csv.py {datafile_main} {N} {k} {work_path}/data/text.csv"
+            make_datafile_cmd = f"{w_python} {work_path}/slice_csv.py {datafile_main} {N} {k} {work_path}/data/text.csv"
             os.system(make_datafile_cmd)
             print(f"written file {datafile}")
     else:
@@ -110,21 +135,21 @@ else:
 """
 if not os.path.exists("split_sample_0_0.csv") and code == "dplasma":
     print("will have to make split samples for this file as well")
-    make_dplasma_cmd = f"python {work_path}/file_to_tiles.py {datafile} 200"
+    make_dplasma_cmd = f"{w_python} {work_path}/file_to_tiles.py {datafile} 200"
     os.system(make_dplasma_cmd)
     print(f"split into smaller subfiles for dplasma")
 """
 
 if code == "cpp":
-    os.system(f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/parallel_pearson3 {datafile} -m")
+    os.system(f"{work_path}/parallel_pearson3 {datafile} -m")
 elif code == "omp_cpp":
-    os.system(f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/omp_parallel_pearson3 {datafile} -m")
+    os.system(f"{work_path}/omp_parallel_pearson3 {datafile} -m")
 elif code == "pandas":
-    os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/pearson_pandas.py {datafile} -m")
+    os.system(f"{w_python} {work_path}/pearson_pandas.py {datafile} -m")
 elif code == "polars":
     os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/pearson_polars.py PCC_data.bytes -m {N} {k}")
 elif code == "dplasma":
     os.system(f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/build_dplasma/tests/testing_dsyrk_pcctest -N {N} -K {k} -u u")
     os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/python-data-collector/pcc_post_time_parser.py")
 elif code == "syrk_base":
-    os.system(f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/build_dplasma/tests/testing_dsyrk -N {N} -K {k} -u u")
+    os.system(f"{work_path}/build_dplasma/tests/testing_dsyrk -N {N} -K {k} -u u")
