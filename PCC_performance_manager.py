@@ -8,6 +8,9 @@
 import sys
 import os
 
+MAX_N = 50000
+MAX_K = 50000
+
 N = None
 k = None
 code = None
@@ -32,28 +35,35 @@ assert data is not None, "PCC manager requires data to be set (ex. -data synthet
 work_path = f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients"
 
 
-if code in ["dplasma"]:
-    typefilename = "/lustre/isaac24/proj/UTK0348/mishler/python-data-collector/split_input_data/datatype.txt"
-    typefile = open(typefilename)
-    datatype = typefile.read()
-    typefile.close()
-    if datatype == data:
-        print(f"data is present for datatype '{data}'")
+if code in ["dplasma", "polars"]:
+    dim_filename = "/lustre/isaac24/proj/UTK0348/mishler/python-data-collector/mzz_datadims.txt"
+    try:
+        dim_file = open(dim_filename)
+        dims = dim_file.read()
+        dim_file.close()
+    except FileNotFoundError:
+        dims = "none"
+    desired_dims = str(N)+","+str(k)
+    if dims == desired_dims:
+        print(f"data is present for dimensions '{dims}'")
         pass # we are all set. No need to do anything else.
     else:
-        print(f"requested datatype '{data}', but type currently loaded is '{datatype}'")
-        print("will be changing the datatype. This may take a while.")
-        os.system("rm split_input_data/*")
-        typefile = open(typefilename, "w")
-        typefile.write(data)
-        typefile.close()
+        print(f"requested dimensions '{desired_dims}', but type currently loaded is '{dims}'")
+        print("will be making a new file. This may take a while.")
+        dim_file = open(dim_filename, "w")
+        dim_file.write(desired_dims)
+        dim_file.close()
         if data == "proteomic":
+            printf("ERROR: this is unsupported: you'll have to do more coding!")
             os.system(f"python {work_path}/file_to_tiles.py {work_path}/proteomics_data/GDS1439_prostate_cancer_progression.csv")
         elif data == "text":
+            printf("ERROR: this is unsupported: you'll have to do more coding!")
             os.system(f"python {work_path}/file_to_tiles.py {work_path}/text_data/dense_text_data.csv")
         elif data == "synthetic":
-            os.system(f"python {work_path}/generate_synthetic.py {50000} {50000} {work_path}/synthetic_data/sample.csv")
-            os.system(f"python {work_path}/file_to_tiles.py {work_path}/synthetic_data/sample_50000_50000.csv")
+            # os.system(f"python {work_path}/generate_synthetic.py {N} {k} {work_path}/synthetic_data/sample.csv")
+            # os.system(f"python {work_path}/csv_to_doubles.py {work_path}/synthetic_data/sample_{N}_{k}.csv")
+            os.system(f"python {work_path}/generate_doubles.py {N} {k} PCC_data.bytes")
+            # os.system(f"python {work_path}/file_to_tiles.py {work_path}/synthetic_data/sample_{MAX_N}_{MAX_K}.csv")
         else:
             assert False, f"data {data} unrecognized type"
 
@@ -63,8 +73,11 @@ else:
     if data == "synthetic":
 
         datafile = f"{work_path}/synthetic_data/sample_{N}_{k}.csv"
+        # datafile = "PCC_data.bytes"
     
         if not os.path.exists(datafile):
+            # print(f"this datafile should exist! stopping on N={N},k={k}")
+            # exit(0)
             print(f"datafile {datafile} does not exist. Making it")
             make_datafile_cmd = f"python {work_path}/generate_synthetic.py {N} {k} {work_path}/synthetic_data/sample.csv"
             os.system(make_datafile_cmd)
@@ -109,10 +122,8 @@ elif code == "omp_cpp":
 elif code == "pandas":
     os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/pearson_pandas.py {datafile} -m")
 elif code == "polars":
-    os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/pearson_polars.py {datafile} -m {N} {k}")
+    os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/pearson_polars.py PCC_data.bytes -m {N} {k}")
 elif code == "dplasma":
-    os.system(f"rm -rf /lustre/isaac24/proj/UTK0348/mishler/python-data-collector/split_timing_data/")
-    os.system(f"mkdir /lustre/isaac24/proj/UTK0348/mishler/python-data-collector/split_timing_data/")
     os.system(f"/lustre/isaac24/proj/UTK0348/mishler/efficient_coefficients/build_dplasma/tests/testing_dsyrk_pcctest -N {N} -K {k} -u u")
     os.system(f"python /lustre/isaac24/proj/UTK0348/mishler/python-data-collector/pcc_post_time_parser.py")
 elif code == "syrk_base":
