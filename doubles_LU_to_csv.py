@@ -26,7 +26,7 @@ if csv_fname[-4:] != ".csv":
     print(f"only csv files allowed. {csv_fname} given. Stop.")
     exit()
 
-fsize = os.stat("PCC_output.bytes").st_size
+fsize = os.stat(bytes_fname).st_size
 num_entries = fsize//8
 # n < sqrt(n**2+n) < sqrt((n+1)**2),
 # and n**2+n = 2T

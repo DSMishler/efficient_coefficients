@@ -29,8 +29,10 @@ indata = np.fromfile(input_file, dtype=np.float64)
 if indata.size != N*k:
     print(f"error! given file of size {indata.size} but expect {N}*{k}")
     exit(0)
-indata = indata.reshape(N,k)
+indata = indata.reshape(k,N)
 df = pl.from_numpy(indata)
+# print(df.shape)
+# print(df)
 
 """
 df = pl.read_csv(input_file, has_header=False, skip_rows=1, columns=[i+1 for i in range(k)], n_rows=N)

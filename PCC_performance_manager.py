@@ -46,17 +46,6 @@ assert MAX_K is not None, "PCC manager could not find MAX_K file (should have be
 
 
 
-typefilename = f"{pdc_path}/split_input_data/datatype.txt"
-
-if not os.path.exists(f"{pdc_path}/split_input_data/"):
-    os.mkdir(f"{pdc_path}/split_input_data/")
-    typefile = open(typefilename, "w")
-    typefile.write("mismatch"+data)
-    typefile.close()
-if not os.path.exists(f"{pdc_path}/split_timing_data/"):
-    os.mkdir(f"{pdc_path}/split_timing_data/")
-if not os.path.exists(f"{pdc_path}/split_output_data/"):
-    os.mkdir(f"{pdc_path}/split_output_data/")
 if not os.path.exists(f"{work_path}/synthetic_data/"):
     os.mkdir(f"{work_path}/synthetic_data/")
 
