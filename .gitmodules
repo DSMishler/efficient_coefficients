@@ -1,3 +1,4 @@
 [submodule "dplasma"]
 	path = dplasma
-	url = https://github.com/ICLDisco/dplasma
+	url = https://github.com/DSMishler/dplasma.git
+	branch = OoB
