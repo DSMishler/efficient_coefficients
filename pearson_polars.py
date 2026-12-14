@@ -54,7 +54,7 @@ time_t2 = time.perf_counter()
 # the correlations matrix is symmetric, so even though we're writing a lower
 # triangle, we can still go ahead and pull from the upper
 
-of = open("polars_python_test_write.bytes", "wb")
+of = open("polars_PCC_output.bytes", "wb")
 for i in range(N):
     rowdoubles = corrs.select(f"column_{i}").cast(pl.Float64).to_numpy(order="c")
     of.write(rowdoubles[:i+1].astype(np.float64, copy=False).tobytes(order="C"))
