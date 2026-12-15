@@ -8,6 +8,7 @@ How to pull:
 
 ```
 git clone https://github.com/DSMishler/efficient_coefficients
+cd efficient_coefficients
 git checkout OoB
 git submodule update --init --recursive
 ```
@@ -15,7 +16,7 @@ git submodule update --init --recursive
 Or, as a one-liner:
 
 ```
-git clone -b OoB --recurse-submodules https://github.com/DSMishler/efficient_coefficients
+git clone -b OoB --recurse-submodules https://github.com/DSMishler/efficient_coefficients && cd efficient_coefficients
 ```
 
 
@@ -54,6 +55,9 @@ Go to the `dplasma` directory and run:
 ```
 git checkout PCC_EC
 ```
+
+Now return to the `effecient_coefficients` directory and run:
+
 
 ```
 mkdir build_dplasma && cd build_dplasma
