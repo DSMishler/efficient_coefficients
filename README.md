@@ -15,7 +15,7 @@ git submodule update --init --recursive
 Or, as a one-liner:
 
 ```
-git clone -b OoB --recurse-submodules https://github.com/DSMishler/efficient_coeffients
+git clone -b OoB --recurse-submodules https://github.com/DSMishler/efficient_coefficients
 ```
 
 
