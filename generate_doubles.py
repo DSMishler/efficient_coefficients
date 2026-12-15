@@ -20,7 +20,7 @@ if len(sys.argv) == 4:
     outfile = sys.argv[3]
 
 
-
+np.random.seed(12345) # for reproducibility
 fdata = np.random.normal(size=N*k)
 
 f = open(outfile, "wb")
