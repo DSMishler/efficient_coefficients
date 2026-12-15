@@ -62,6 +62,7 @@ Now return to the `effecient_coefficients` directory and run:
 ```
 mkdir build_dplasma && cd build_dplasma
 ../dplasma/configure -DDPLASMA_PRECISIONS=d --with-hwloc --prefix=$PWD/install
+make # or ninja, etc... or whatever make command you are using
 cd ..
 ```
 
