@@ -23,7 +23,8 @@ git clone -b OoB --recurse-submodules https://github.com/DSMishler/efficient_coe
 
 You may need to `pip install polars` in whatever Python environment
 you are using. Otherwise, the following works "out of the box." If you don't
-have a large matrix, then this implementation will be sufficient for you.
+have a large matrix and don't want to take time to compile a larger program,
+then this implementation will be sufficient for you.
 
 
 ```
@@ -44,7 +45,7 @@ that converts this into a human-readable format if desired.
 
 The PCC implementation using dplasma is much faster and can even approach
 machine performance for large N and K. If you have a large matrix or will
-be running multiple correlations, this is the recommended method for best
+be running multiple correlations, this is the recommended implementation for best
 performance.
 
 ```
