@@ -48,6 +48,13 @@ machine performance for large N and K. If you have a large matrix or will
 be running multiple correlations, this is the recommended implementation for best
 performance.
 
+First, you must ensure that you are on the `PCC_EC` branch of the dplasma fork.
+Go to the `dplasma` directory and run:
+
+```
+git checkout PCC_EC
+```
+
 ```
 mkdir build_dplasma && cd build_dplasma
 ../dplasma/configure -DDPLASMA_PRECISIONS=d --with-hwloc --prefix=$PWD/install
